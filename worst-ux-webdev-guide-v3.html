@@ -1,0 +1,1315 @@
+<!--
+  全世界最爛 UX「如何成為好的網頁開發者」教學頁 v2（盜版站豪華版）
+  ================================================================
+  設計原則：盡可能反人類、像盜版/釣魚站，但——
+    1) 學習內容「清楚可讀 + 完全正確」（含通訊協定）。爛的是體驗，不是知識。
+    2) 所有動畫週期都放慢（無 >3Hz 高頻閃爍），避免誘發光敏性癲癇。
+    3) 所有彈窗可關閉；背景音樂提供「真實的永久關閉」；不卡死瀏覽器；DOM 節點成長有上限。
+  音樂：使用 YouTube 官方 IFrame Player API 嵌入播放（不下載、不轉檔），於第一次點擊後播放並循環。
+-->
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🎉【免費】如何成為好的網頁開發者 1080p 高清線上看 - 不要關！🔥</title>
+<style>
+/* ============ 0. 全域 ============ */
+* { box-sizing: border-box; -webkit-user-select: none; -moz-user-select: none; user-select: none; }
+html { scroll-behavior: auto; }
+body {
+  margin: 0;
+  font-family: "Comic Sans MS", "cursive", "微軟正黑體", sans-serif;
+  /* 地雷：背景慢速變色（18s 週期、刻意不閃爍） */
+  animation: nauseate 18s linear infinite;
+  /* 地雷：巨大 emoji 游標造成熱區偏移 */
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ctext y='40' font-size='40'%3E%F0%9F%91%89%3C/text%3E%3C/svg%3E") 24 24, auto;
+  overflow-x: hidden;
+  padding: 150px 0 120px;
+}
+@keyframes nauseate {
+  0%{background:#ff00ff;} 25%{background:#00cccc;} 50%{background:#cccc00;} 75%{background:#ff6600;} 100%{background:#ff00ff;}
+}
+
+/* ============ 1. 盜版站頂部招牌 ============ */
+#fake-progress { position: fixed; top: 0; left: 0; height: 8px; width: 0%;
+  background: repeating-linear-gradient(45deg, red 0 10px, yellow 10px 20px); z-index: 10050; }
+
+.marquee { position: fixed; top: 8px; left: 0; width: 100%; background: #c0001f; color: #ffe100;
+  font-size: 22px; font-weight: bold; white-space: nowrap; overflow: hidden; z-index: 10040; border-bottom: 4px dashed lime; }
+.marquee span { display: inline-block; padding-left: 100%; animation: scroll-left 13s linear infinite; }
+@keyframes scroll-left { to { transform: translateX(-100%); } }
+
+#doom-timer { position: fixed; top: 46px; left: 0; width: 100%; background: #000; color: #ff3b3b;
+  text-align: center; font: 16px/1.6 "Courier New", monospace; padding: 4px 0; z-index: 10039; }
+
+#download-bar { position: fixed; top: 78px; left: 0; width: 100%; background: #062a78; color: #fff;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 14px; z-index: 10038; border-bottom: 3px solid #00e1ff; }
+#download-bar .dl-txt { flex: 1; min-width: 220px; font-size: 14px; }
+.dl-btn { font-size: 18px; font-weight: bold; padding: 10px 22px; cursor: pointer; border: none;
+  background: linear-gradient(#39e639, #0a9d0a); color: #fff; box-shadow: 0 0 0 3px #ffe100; }
+
+/* 側邊釣魚廣告 */
+.side-ad { position: fixed; width: 150px; padding: 10px; z-index: 30; text-align: center;
+  color: #fff; font-size: 13px; border: 3px solid #ffea00; animation: ad-pulse 2.2s ease-in-out infinite; }
+.side-ad.left { left: 6px; top: 320px; background: #b3008f; }
+.side-ad.right { right: 6px; top: 360px; background: #00736b; }
+@keyframes ad-pulse { 0%,100%{ transform: scale(1);} 50%{ transform: scale(1.06);} }
+.side-ad button { margin-top: 8px; font-weight: bold; cursor: pointer; border: none; padding: 6px 10px; background: #ffd400; }
+
+/* ============ 2. 背景干擾物 ============ */
+#dvd { position: fixed; width: 110px; height: 54px; background: #7a00ff; color: #fff; display: flex;
+  align-items: center; justify-content: center; font-size: 12px; border-radius: 4px; z-index: 6; pointer-events: none; }
+.float-emoji { position: fixed; font-size: 30px; z-index: 5; pointer-events: none; animation: rise 9s linear infinite; }
+@keyframes rise { from{ transform: translateY(100vh) rotate(0);} to{ transform: translateY(-130px) rotate(360deg);} }
+.cursor-trail { position: fixed; font-size: 22px; pointer-events: none; z-index: 10060; transition: opacity .8s linear; }
+
+/* ============ 3. 內容版面 ============ */
+.wrap { position: relative; z-index: 20; max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+
+h1.title { font-size: 52px; text-align: center; color: #fff; margin: 10px 0 4px;
+  text-shadow: 3px 3px 0 #ff0066, -3px -3px 0 #0066ff; animation: wobble 2.6s ease-in-out infinite; }
+@keyframes wobble { 0%,100%{ transform: rotate(-2.5deg);} 50%{ transform: rotate(2.5deg);} }
+.subtitle { text-align: center; background: #ff00aa; color: #fff; padding: 8px; font-size: 15px; border: 3px dotted #fff; }
+
+/* 逃跑 CTA */
+#start-btn { position: relative; display: block; margin: 22px auto; font-size: 26px; font-weight: bold;
+  padding: 16px 38px; background: #00e000; color: #ff00ff; border: 5px solid #0000ff; cursor: pointer; transition: top .12s, left .12s; }
+#give-up { display: block; text-align: center; font-size: 11px; color: #eee; text-decoration: underline; cursor: pointer; }
+
+.broken-search { font-size: 16px; padding: 8px; width: 60%; border: 3px inset #f00; }
+
+/* ====== 可讀的學習面板（字大、對比高、左對齊）====== */
+.lesson {
+  background: #fffdf8; color: #1a1a1a; border: 5px solid #ff00ff; border-radius: 4px;
+  margin: 26px auto; padding: 22px 26px; max-width: 820px;
+  font-family: "Comic Sans MS", "微軟正黑體", sans-serif; font-size: 16px; line-height: 1.75;
+}
+.lesson h2 { font-size: 26px; color: #b3005e; margin: 0 0 12px; border-bottom: 3px solid #ffcc00; padding-bottom: 6px; }
+.lesson h3 { font-size: 19px; color: #0a4d8c; margin: 18px 0 6px; }
+.lesson p { margin: 8px 0; }
+.lesson ul { padding-left: 24px; }
+.lesson li { margin: 6px 0; }
+.lesson strong { color: #b3005e; }
+.lesson code { background: #2b2b2b; color: #7CFC00; padding: 1px 6px; border-radius: 3px; font-family: "Courier New", monospace; font-size: 14px; }
+.lesson .note { background: #fff3cd; border-left: 5px solid #ffb300; padding: 8px 12px; margin: 10px 0; font-size: 15px; }
+.codeblock { background: #1e1e1e; color: #d6f5d6; padding: 12px 14px; border-radius: 4px; overflow-x: auto;
+  font-family: "Courier New", monospace; font-size: 13.5px; line-height: 1.55; white-space: pre; }
+
+/* Cheat Sheet 強制橫向捲動 */
+.cheat-scroll { overflow-x: scroll; overflow-y: hidden; white-space: nowrap; border: 4px dotted #00e1ff; padding: 10px; background: #fffdf8; }
+.cheat-card { display: inline-block; vertical-align: top; white-space: normal; width: 460px; margin-right: 16px; padding: 12px;
+  background: #161616; color: #7CFC00; font-family: "Courier New", monospace; font-size: 13px; line-height: 1.5; border: 1px solid #333; }
+.cheat-card h3 { color: #ffd400; margin-top: 0; }
+.cheat-card code { color: #00e1ff; }
+
+/* ====== 小測驗 ====== */
+.quiz-q { background: #fff; color: #111; border: 2px solid #999; padding: 12px 14px; margin: 12px 0; border-radius: 4px; }
+.quiz-q .qtext { font-weight: bold; font-size: 16px; margin-bottom: 8px; }
+.quiz-opt { display: block; width: 100%; text-align: left; font-size: 15px; padding: 9px 12px; margin: 5px 0;
+  background: #f0f0f0; color: #111; border: 1px solid #bbb; border-radius: 4px; cursor: pointer; font-family: inherit; }
+.quiz-opt.sel { background: #ffe08a; border-color: #ffb300; }
+.quiz-opt.correct { background: #b6f5b6; border-color: #2e8b2e; }
+.quiz-opt.wrong { background: #f5b6b6; border-color: #b22; }
+.quiz-explain { font-size: 14px; color: #0a4d8c; margin-top: 6px; display: none; background: #eef6ff; padding: 8px; border-radius: 4px; }
+.quiz-explain.show { display: block; }
+#quiz-submit { position: relative; font-size: 20px; font-weight: bold; padding: 12px 28px; margin: 12px auto; display: block;
+  background: #ff3399; color: #fff; border: none; cursor: pointer; transition: top .12s, left .12s; }
+#quiz-result { text-align: center; font-size: 18px; font-weight: bold; color: #b3005e; margin: 10px 0; min-height: 24px; }
+
+/* ====== 程式碼練習區 ====== */
+.playground { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.playground textarea { width: 100%; height: 230px; font-family: "Courier New", monospace; font-size: 13.5px;
+  padding: 10px; border: 2px solid #555; border-radius: 4px; background: #1e1e1e; color: #e6ffe6; resize: vertical; }
+.playground iframe { width: 100%; height: 230px; border: 2px solid #555; border-radius: 4px; background: #fff; }
+.pg-controls { margin: 10px 0; }
+.pg-btn { font-size: 16px; font-weight: bold; padding: 9px 18px; margin-right: 8px; cursor: pointer; border: none; border-radius: 4px; color: #fff; }
+.pg-run { background: #0a9d0a; }
+.pg-ai { background: #7a00ff; }
+@media (max-width: 740px){ .playground { grid-template-columns: 1fr; } }
+
+/* ====== 誤導導覽 ====== */
+.nav-bar { text-align: center; margin: 28px 0; }
+.troll-btn { font: bold 19px inherit; padding: 12px 22px; margin: 6px; cursor: pointer;
+  background: linear-gradient(#0f0,#00f); color: #fff; border: 3px outset #f0f; }
+
+/* 千萬別點 */
+.dont-btn { font: bold 18px inherit; padding: 12px 22px; margin: 4px; background: #d00; color: #fff; border: 3px solid #800; cursor: pointer; }
+
+/* ====== 超爛音量工具 ====== */
+#vol-tool { position: fixed; bottom: 12px; right: 12px; width: 250px; z-index: 10070;
+  background: #111; color: #0f0; border: 3px solid #0f0; padding: 12px; font-size: 13px; font-family: "Courier New", monospace; }
+#vol-tool h4 { margin: 0 0 8px; color: #ffd400; font-size: 14px; }
+#vol-slider { width: 100%; }
+.vol-row { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.vol-btn { flex: 1; cursor: pointer; background: #333; color: #0f0; border: 1px solid #0f0; padding: 6px; font-weight: bold; }
+.vol-mute { width: 100%; margin-top: 8px; cursor: pointer; background: #520; color: #ffb86b; border: 1px solid #ffb86b; padding: 8px; font-weight: bold; }
+.vol-quit { display: block; text-align: center; font-size: 9px; color: #666; text-decoration: underline; cursor: pointer; margin-top: 8px; }
+#vol-label { color: #ff6b6b; }
+
+/* ====== 通用彈窗 ====== */
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: none; align-items: center; justify-content: center; z-index: 10080; }
+.overlay.show { display: flex; }
+.modal { background: #fff; color: #000; max-width: 470px; width: 90%; padding: 24px; border: 8px ridge #ff00ff; text-align: center; }
+.modal h3 { color: #c0001f; }
+.btn-huge { display: block; width: 100%; font-size: 22px; font-weight: bold; padding: 16px; margin: 14px 0 8px; cursor: pointer; background: #ff3399; color: #fff; border: none; }
+.btn-tiny { background: none; border: none; color: #cfcfcf; font-size: 9px; text-decoration: underline; cursor: pointer; position: relative; transition: left .1s, top .1s; }
+.spin-gift { font-size: 60px; display: inline-block; animation: spin 3s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* confirm 互換 */
+.swap-row { display: flex; gap: 14px; justify-content: center; margin-top: 16px; }
+.swap-btn { font-size: 18px; padding: 12px 26px; cursor: pointer; border: 2px solid #333; background: #eee; transition: transform .12s; }
+
+/* Cookie 橫幅 */
+#cookie-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: #111; color: #eee; padding: 16px;
+  display: none; z-index: 10090; align-items: center; flex-wrap: wrap; gap: 10px; border-top: 4px solid #0f0; }
+#cookie-bar.show { display: flex; }
+#cookie-bar .txt { flex: 1; min-width: 240px; font-size: 13px; }
+.cookie-accept { font-size: 20px; font-weight: bold; padding: 14px 36px; background: #00cc00; color: #fff; border: none; cursor: pointer; }
+.cookie-reject { font-size: 8px; color: #555; background: none; border: none; text-decoration: underline; cursor: pointer; position: relative; transition: left .1s, top .1s; }
+
+/* 假毒掃 */
+#virus-alert { position: fixed; top: 130px; left: 50%; transform: translateX(-50%); width: 380px; background: #ececec;
+  border: 2px solid #888; display: none; z-index: 10095; box-shadow: 4px 4px 12px rgba(0,0,0,.5); font-family: Tahoma, sans-serif; color: #000; }
+#virus-alert.show { display: block; }
+#virus-alert .bar { background: linear-gradient(#3a6ea5,#1f4e8c); color: #fff; padding: 6px 10px; font-size: 13px; display: flex; justify-content: space-between; }
+#virus-alert .body { padding: 16px; font-size: 14px; }
+#virus-alert .fix-btn { margin-top: 14px; padding: 8px 20px; cursor: pointer; background: #d00; color: #fff; border: 1px solid #800; font-weight: bold; }
+.x-close { cursor: pointer; font-weight: bold; }
+
+/* 客服釣魚泡泡 */
+#chat-pop { position: fixed; bottom: 80px; left: 12px; width: 270px; background: #fff; color: #111; border: 2px solid #ff3399;
+  border-radius: 10px; display: none; z-index: 10075; box-shadow: 0 4px 14px rgba(0,0,0,.4); }
+#chat-pop.show { display: block; }
+#chat-pop .head { background: #ff3399; color: #fff; padding: 8px 12px; border-radius: 8px 8px 0 0; font-weight: bold; display: flex; justify-content: space-between; }
+#chat-pop .msg { padding: 12px; font-size: 14px; }
+
+footer { position: relative; z-index: 20; text-align: center; color: #fff; font-size: 12px; margin: 36px 0 90px; text-shadow: 1px 1px 2px #000; }
+
+/* 隱藏的 YouTube 播放器（保留在 DOM 中、極小、不可見，但非 display:none 以確保播放） */
+/* YouTube 播放器：刻意做成「無法正常關閉的角落廣告」（可見＝播放更穩定）*/
+#yt-host { position: fixed; bottom: 8px; left: 8px; width: 168px; height: 96px; z-index: 40;
+  border: 3px solid #ff0; box-shadow: 0 0 0 2px #000; background: #000; overflow: hidden; }
+#yt-host iframe, #yt-player { width: 100%; height: 100%; border: 0; }
+#yt-fake-x { position: absolute; top: -1px; right: -1px; z-index: 41; background: #c0001f; color: #fff;
+  font-size: 12px; padding: 0 5px; cursor: pointer; transition: top .1s, right .1s; }
+#yt-cap { position: absolute; bottom: 0; left: 0; width: 100%; background: rgba(0,0,0,.6); color: #ff0;
+  font-size: 9px; text-align: center; pointer-events: none; }
+
+/* 開啟音樂大按鈕 */
+#music-enable { position: fixed; top: 116px; right: 12px; z-index: 10071; font-weight: bold; font-size: 14px;
+  padding: 10px 14px; background: #ff3399; color: #fff; border: 3px solid #fff; cursor: pointer; box-shadow: 0 0 0 3px #ff3399; }
+
+/* 黑暗模式按鈕（其實更刺眼）*/
+#dark-toggle { position: fixed; top: 158px; right: 12px; z-index: 10071; font-size: 12px; font-weight: bold;
+  padding: 8px 10px; background: #222; color: #0ff; border: 1px solid #0ff; cursor: pointer; }
+.darker { filter: hue-rotate(180deg) saturate(2.4) contrast(1.4); }
+
+/* 成就 Toast */
+#toast-wrap { position: fixed; bottom: 120px; right: 12px; z-index: 10086; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+.toast { background: #1a1a1a; color: #ffd400; border: 2px solid #ffd400; border-radius: 6px; padding: 10px 14px;
+  font-size: 13px; max-width: 280px; box-shadow: 0 4px 12px rgba(0,0,0,.5); animation: toast-in .3s ease; }
+@keyframes toast-in { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* 同步中假進度 */
+#sync-spin { position: fixed; top: 116px; left: 12px; z-index: 35; background: #062a78; color: #0ff;
+  font: 12px "Courier New", monospace; padding: 6px 10px; border: 1px solid #0ff; }
+#sync-spin .sp { display: inline-block; animation: spin 1.1s linear infinite; }
+
+/* 假 CAPTCHA（蓋在最上層，先擋住內容）*/
+#captcha-overlay.show { z-index: 10110; }
+.cap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 0; }
+.cap-tile { font-size: 30px; padding: 14px 0; background: #f0f0f0; border: 2px solid #bbb; cursor: pointer; border-radius: 4px; }
+.cap-tile.on { background: #ffe08a; border-color: #ffb300; }
+.cap-skip { display: block; margin-top: 8px; font-size: 9px; color: #bbb; text-decoration: underline; cursor: pointer; }
+
+/* 醉漢模式（緩慢輕微：保持可讀、可關）*/
+.drunk .wrap { animation: drunk 8s ease-in-out infinite; }
+@keyframes drunk { 0%,100% { transform: skew(0deg,0deg) rotate(0deg); } 25% { transform: skew(1deg,0.4deg) rotate(0.6deg); }
+  50% { transform: skew(-0.8deg,-0.3deg) rotate(-0.6deg); } 75% { transform: skew(0.5deg,0.5deg) rotate(0.3deg); } }
+#drunk-off { position: fixed; bottom: 120px; left: 12px; z-index: 10072; font-weight: bold; font-size: 12px;
+  padding: 8px 10px; background: #520; color: #ffb86b; border: 1px solid #ffb86b; cursor: pointer; }
+
+/* 追逐游標的廣告 */
+#chaser { position: fixed; font-size: 30px; z-index: 10065; pointer-events: none; left: 50%; top: 50%; }
+
+/* 付費牆 */
+.paywall { position: relative; }
+.paywall .pw-content { filter: blur(6px); pointer-events: none; user-select: none; }
+.paywall .pw-cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.6); text-align: center; padding: 16px; }
+.paywall .pw-cover button { font-size: 16px; font-weight: bold; padding: 10px 18px; margin-top: 10px; background: #ff3399; color: #fff; border: none; cursor: pointer; }
+
+/* 長按證書鈕 */
+#cert-btn { font: bold 16px inherit; padding: 12px 22px; margin: 6px; background: #0a9d0a; color: #fff; border: none; cursor: pointer; }
+#cert-bar { width: 240px; height: 16px; background: #333; margin: 10px auto; border: 1px solid #0f0; }
+#cert-fill { height: 100%; width: 0%; background: #0f0; }
+</style>
+</head>
+<body>
+
+<div id="fake-progress"></div>
+<div class="marquee"><span>★ 第 1,000,000 位幸運訪客就是你！★ 點擊任意處領取免費 iPhone 26 Pro Max ★ 本頁學習內容 100% 正確但體驗 100% 故障 ★ 千萬不要關閉視窗，否則進度會消失（其實沒有進度）★</span></div>
+<div id="doom-timer">⚠ 本頁將在 <span id="countdown">04:59</span> 後自我銷毀，請盡快學習（並訂閱、下載、領獎）⚠</div>
+
+<div id="download-bar">
+  <span class="dl-txt">📦 您的「網頁開發完整技能包.exe」已準備就緒（1080p 高清・無毒・絕對不是病毒）</span>
+  <button class="dl-btn" id="dl-btn">⬇ 立即高速下載</button>
+</div>
+
+<div class="side-ad left">🎰 線上娛樂城<br>註冊送 $588<br><button id="ad1">立即註冊</button></div>
+<div class="side-ad right">点击这里<br>下载更快浏览器<br>(简体・可疑)<br><button id="ad2">下載</button></div>
+
+<div id="dvd">好開發者™</div>
+
+<!-- YouTube 背景播放器宿主 -->
+<div id="yt-host"><div id="yt-player"></div><span id="yt-fake-x">✕</span><div id="yt-cap">📺 廣告（無法關閉）</div></div>
+<button id="music-enable">🔊 點此開啟背景音樂</button>
+<button id="dark-toggle">🌙 黑暗模式</button>
+<div id="sync-spin"><span class="sp">🔄</span> 同步中… <span id="sync-pct">0</span>%</div>
+<button id="drunk-off">🛑 我頭暈，關掉暈眩</button>
+<div id="toast-wrap"></div>
+
+<div class="wrap">
+
+  <h1 class="title">如何成為一個好的網頁開發者</h1>
+  <p class="subtitle">（閱讀前請先：通過年齡驗證 → 接受 Cookie → 訂閱電子報 → 領取中獎禮物 → 修復病毒 → 容忍背景音樂）</p>
+
+  <button id="start-btn">🚀 點此開始學習 🚀</button>
+  <span id="give-up">（我放棄追按鈕了，直接往下捲）</span>
+
+  <div style="text-align:center; margin:18px 0;">
+    <input class="broken-search" id="search" type="text" placeholder="搜尋你想學的主題……（其實沒用）" />
+  </div>
+
+  <!-- ===== 前提 ===== -->
+  <div class="lesson" id="sec-pre">
+    <h2>一、成為好開發者的「前提」</h2>
+    <p>在追逐任何框架之前，先把地基打穩。以下每一點都是真的：</p>
+    <ul>
+      <li><strong>三本柱基礎：</strong>HTML 語意化標籤、CSS（盒模型 / Flexbox / Grid）、JavaScript 核心（變數作用域、閉包、<code>this</code> 綁定、非同步與事件迴圈 Event Loop）。</li>
+      <li><strong>理解瀏覽器與網路：</strong>HTTP 方法與狀態碼、請求/回應週期、DNS、CORS、瀏覽器如何把 HTML/CSS 解析成 DOM/CSSOM 並渲染。（詳見第三區）</li>
+      <li><strong>版本控制 Git：</strong>熟悉 branch / commit / merge / rebase 與 Pull Request 協作流程，而不是只會 <code>git push</code>。</li>
+      <li><strong>除錯能力：</strong>善用 DevTools、看得懂錯誤訊息、會查官方文件（MDN 是你最好的朋友）。</li>
+      <li><strong>終身學習心態：</strong>工具會換，但基礎原理不變——學原理，別只背 API。</li>
+      <li><strong>同理心與 UX 思維：</strong>永遠站在使用者角度。你在這頁感到的每一次煩躁，都是一條被刻意違反的 UX 原則。</li>
+    </ul>
+  </div>
+
+  <!-- ===== 核心要點 ===== -->
+  <div class="lesson" id="sec-key">
+    <h2>二、核心技能要點與好習慣</h2>
+    <ul>
+      <li><strong>可讀性優先：</strong>清楚命名、單一職責、提早 return 減少巢狀、避免炫技。能三秒看懂的程式碼勝過聰明的一行。</li>
+      <li><strong>響應式 / 行動優先（RWD / Mobile First）：</strong>先設計小螢幕，再逐步加大。</li>
+      <li><strong>無障礙（a11y）：</strong>語意標籤、適當 ARIA、可鍵盤操作、足夠對比度。（沒錯，就是這頁完全沒做到的全部。）</li>
+      <li><strong>效能：</strong>減少重排（reflow）/ 重繪（repaint）、圖片與資源優化、lazy loading、控制 bundle 大小。</li>
+      <li><strong>安全：</strong>防 XSS / CSRF、做輸入驗證、永不信任前端資料、敏感邏輯與金鑰放後端。</li>
+      <li><strong>元件化與狀態管理：</strong>把 UI 拆成可重用元件；明確管理 loading / error / empty / success 四種狀態。</li>
+      <li><strong>API 串接：</strong>用 <code>fetch</code> / <code>async-await</code> 取資料，處理錯誤與載入狀態。</li>
+      <li><strong>測試：</strong>單元測試 + 端對端（E2E），讓重構不再提心吊膽。</li>
+      <li><strong>工具鏈與部署：</strong>打包工具、Linter / Formatter（ESLint、Prettier）、CI/CD 自動化。</li>
+    </ul>
+  </div>
+
+  <!-- ===== 通訊協定與網路基礎（新增、重點）===== -->
+  <div class="lesson" id="sec-net">
+    <h2>三、通訊協定與網路基礎</h2>
+    <p>網頁的本質是「用戶端與伺服器透過網路互傳訊息」。看懂協定，除錯就不再是通靈。</p>
+
+    <h3>1. TCP/IP 分層模型</h3>
+    <p>資料由上往下封裝、由下往上解封裝，四層分工：</p>
+    <ul>
+      <li><strong>應用層：</strong>HTTP / HTTPS / DNS / WebSocket 等，直接面對程式。</li>
+      <li><strong>傳輸層：</strong>TCP（可靠）與 UDP（快速），負責埠號與端對端傳輸。</li>
+      <li><strong>網路層：</strong>IP，負責定址與路由（IPv4 / IPv6）。</li>
+      <li><strong>連結層：</strong>實體網路與網卡（乙太網路、Wi-Fi）。</li>
+    </ul>
+    <div class="note">對照 OSI 七層只是把同樣的概念切得更細，面試常考但實務用 TCP/IP 四層思考即可。</div>
+
+    <h3>2. TCP vs UDP</h3>
+    <ul>
+      <li><strong>TCP：</strong>連線導向，先經<strong>三次握手</strong>（SYN → SYN-ACK → ACK）建立連線，保證順序與送達、會重傳遺失封包。適合網頁、檔案傳輸。</li>
+      <li><strong>UDP：</strong>無連線、不保證送達、延遲低、開銷小。適合即時串流、線上遊戲、語音、DNS 查詢。</li>
+    </ul>
+
+    <h3>3. DNS（網域名稱系統）</h3>
+    <p>把人類好記的網域名稱（<code>example.com</code>）解析成電腦用的 IP 位址，階層式查詢：根伺服器 → 頂級網域（TLD）→ 權威伺服器。可把它想成「網際網路的電話簿」。</p>
+
+    <h3>4. HTTP / HTTPS</h3>
+    <p>HTTP 是應用層協定，<strong>無狀態（stateless）</strong>，採請求/回應模型。常用方法與語意：</p>
+    <div class="codeblock">GET    取得資源（不應有副作用）
+POST   新增資源 / 送出資料
+PUT    以整份內容「整體更新」資源
+PATCH  「部分更新」資源
+DELETE 刪除資源</div>
+    <p>狀態碼依首位數分類：</p>
+    <div class="codeblock">2xx 成功      200 OK
+3xx 轉址      301 永久轉址 / 304 Not Modified（用快取）
+4xx 用戶端錯誤 400 / 401 未授權 / 403 禁止 / 404 找不到
+5xx 伺服器錯誤 500 Internal Server Error</div>
+    <p><strong>HTTPS = HTTP over TLS/SSL</strong>：在傳輸層之上加一層加密，提供<strong>加密、完整性、身分驗證（憑證）</strong>，防竊聽與竄改。連線前先做 TLS 握手協商金鑰。</p>
+
+    <h3>5. HTTP 版本演進（簡述）</h3>
+    <ul>
+      <li><strong>HTTP/1.1：</strong>持久連線，但同一連線請求需排隊，易有隊頭阻塞。</li>
+      <li><strong>HTTP/2：</strong>多工（multiplexing）、標頭壓縮、伺服器推送，單連線可並行多個請求。</li>
+      <li><strong>HTTP/3：</strong>基於 <strong>QUIC</strong>（建在 UDP 之上），縮短連線建立延遲，在封包遺失時表現更好。</li>
+    </ul>
+
+    <h3>6. WebSocket</h3>
+    <p>在單一 TCP 連線上提供<strong>全雙工（full-duplex）</strong>通訊，伺服器可主動推送訊息。相較於傳統 HTTP 輪詢更即時、更省資源，適合聊天室、即時通知、協作編輯。</p>
+
+    <h3>7. RESTful API 設計原則</h3>
+    <ul>
+      <li>以<strong>資源</strong>為中心，用 URL 表示資源（如 <code>/users/123</code>）。</li>
+      <li>用 <strong>HTTP 動詞</strong>表達操作（GET / POST / PUT / PATCH / DELETE）。</li>
+      <li><strong>無狀態</strong>：每個請求自帶所需資訊，伺服器不依賴前次請求記憶。</li>
+      <li>常用 <strong>JSON</strong> 作為資料格式，並善用狀態碼表達結果。</li>
+    </ul>
+
+    <h3>8. CORS（跨來源資源共享）</h3>
+    <p>瀏覽器的<strong>同源政策</strong>預設禁止網頁向不同來源（協定/網域/埠不同）發請求；伺服器需在回應加上 <code>Access-Control-Allow-Origin</code> 等標頭，明確允許特定來源。前端常見的「被 CORS 擋住」就是這個機制在運作，要在<strong>伺服器端</strong>設定。</p>
+
+    <h3>9. 狀態保存與認證：Cookie / Session / Token</h3>
+    <ul>
+      <li><strong>Cookie：</strong>瀏覽器端的小型資料，會自動隨請求送出。</li>
+      <li><strong>Session：</strong>狀態存在伺服器，用 Session ID（常放 Cookie）對應。</li>
+      <li><strong>JWT（JSON Web Token）：</strong>把簽章後的宣告放進 token，伺服器驗章即可，<strong>無狀態</strong>、常用於 API 認證。</li>
+    </ul>
+  </div>
+
+  <!-- ===== 渲染流程（付費牆）===== -->
+  <div class="lesson paywall" id="sec-render">
+    <div class="pw-content">
+      <h2>八、瀏覽器渲染流程（Critical Rendering Path）</h2>
+      <p>了解瀏覽器怎麼把程式碼變成畫面，才知道效能瓶頸在哪：</p>
+      <ol>
+        <li>解析 HTML → 建立 <strong>DOM</strong> 樹。</li>
+        <li>解析 CSS → 建立 <strong>CSSOM</strong> 樹。</li>
+        <li>DOM + CSSOM 合併成 <strong>Render Tree</strong>（只含會顯示的節點）。</li>
+        <li><strong>Layout（reflow）</strong>：計算每個元素的位置與大小。</li>
+        <li><strong>Paint</strong>：把像素畫出來。</li>
+        <li><strong>Composite</strong>：把各圖層合成最終畫面。</li>
+      </ol>
+      <div class="note">改動幾何（寬高、位置）會觸發較貴的 <strong>reflow</strong>；只改顏色等通常只需 repaint。做動畫優先用 <code>transform</code> 與 <code>opacity</code>，可走合成、不必重排，最順；避免讀寫 DOM 交錯造成 layout thrashing。</div>
+    </div>
+    <div class="pw-cover">
+      <div style="font-size:40px;">🔒</div>
+      <strong>本段為「進階內容」，需訂閱解鎖</strong>
+      <button>免費解鎖（其實本來就免費）</button>
+    </div>
+  </div>
+
+  <!-- ===== JS 非同步 ===== -->
+  <div class="lesson" id="sec-async">
+    <h2>九、JavaScript 非同步與 Event Loop</h2>
+    <ul>
+      <li>JS 是<strong>單執行緒</strong>，靠 <strong>Call Stack</strong> 執行；耗時的 I/O 交給瀏覽器處理，完成後把回呼排入佇列。</li>
+      <li><strong>Event Loop</strong>：堆疊清空後，先清空所有 <strong>Microtask</strong>（<code>Promise.then</code>、<code>queueMicrotask</code>），再取一個 <strong>Macrotask</strong>（<code>setTimeout</code>、事件、I/O）。</li>
+      <li>因此同時排入時，<code>Promise.then</code> 會比 <code>setTimeout(…, 0)</code> 先執行。</li>
+      <li><strong>Promise</strong> 三態：pending / fulfilled / rejected；<code>async/await</code> 是其語法糖，用 <code>try/catch</code> 接錯誤。</li>
+      <li>常見觀念：閉包（closure）、提升（hoisting）、一律用 <code>===</code> 而非 <code>==</code>、別在主執行緒做大量同步運算。</li>
+    </ul>
+  </div>
+
+  <!-- ===== 前端安全深入 ===== -->
+  <div class="lesson" id="sec-sec">
+    <h2>十、前端安全深入</h2>
+    <ul>
+      <li><strong>XSS（跨站腳本）：</strong>分 stored / reflected / DOM 三型。防護：對輸出做編碼、避免用 <code>innerHTML</code> 注入未信任內容、善用框架自動轉義、設定 <strong>CSP</strong>。</li>
+      <li><strong>CSRF（跨站請求偽造）：</strong>用 CSRF token、<code>SameSite</code> Cookie、驗證 Origin / Referer。</li>
+      <li><strong>CSP（內容安全政策）：</strong>限制可載入資源的來源，降低 XSS 影響範圍。</li>
+      <li><strong>SQL Injection：</strong>用<strong>參數化查詢</strong>（prepared statements），不要用字串拼接 SQL。</li>
+      <li>其他原則：全程 HTTPS、前後端都要驗證輸入、最小權限、定期更新相依套件（如 <code>npm audit</code>）、祕密與金鑰絕不放前端。</li>
+    </ul>
+  </div>
+
+  <!-- ===== 效能 / Core Web Vitals ===== -->
+  <div class="lesson" id="sec-perf">
+    <h2>十一、效能與 Core Web Vitals</h2>
+    <p>Google 用三項核心指標衡量真實使用者體驗：</p>
+    <ul>
+      <li><strong>LCP（最大內容繪製）：</strong>主要內容多快出現，反映載入體感。</li>
+      <li><strong>INP（互動到下次繪製）：</strong>頁面對互動的反應速度（已取代舊的 FID）。</li>
+      <li><strong>CLS（累積版面位移）：</strong>畫面有沒有亂跳，反映視覺穩定度。</li>
+    </ul>
+    <p>優化手段：圖片用 WebP/AVIF + 正確尺寸 + <code>loading="lazy"</code>、程式碼分割與動態 import、善用快取與 CDN、壓縮（minify / gzip / brotli）、減少阻塞渲染的資源、對高頻事件做 debounce / throttle。</p>
+  </div>
+
+  <!-- ===== Git 工作流 ===== -->
+  <div class="lesson" id="sec-git">
+    <h2>十二、Git 協作工作流</h2>
+    <ul>
+      <li>標準流程：開 <strong>feature branch</strong> → 小步 <strong>commit</strong>（訊息清楚）→ <strong>push</strong> → 開 <strong>Pull Request</strong> → review → merge。</li>
+      <li><strong>merge</strong> 保留分支歷史；<strong>rebase</strong> 讓提交歷史更線性整潔，但會改寫歷史（公開分支慎用）。</li>
+      <li>衝突需手動解決；用 <code>.gitignore</code> 排除不該進版控的檔案（<code>node_modules</code>、<code>.env</code>）。</li>
+      <li>commit 訊息慣例：<code>type(scope): summary</code>，如 <code>feat:</code>、<code>fix:</code>、<code>docs:</code>。</li>
+    </ul>
+  </div>
+
+  <!-- ===== 後端與資料庫 ===== -->
+  <div class="lesson" id="sec-backend">
+    <h2>十三、後端與資料庫基礎</h2>
+    <ul>
+      <li><strong>後端職責：</strong>處理商業邏輯、驗證、與資料庫互動、提供 API。</li>
+      <li><strong>SQL（關聯式，如 MySQL）：</strong>表格、主鍵 / 外鍵、正規化、索引（加速查詢）、交易（ACID）。<strong>NoSQL</strong>：文件 / 鍵值，schema 較彈性。</li>
+      <li><strong>CRUD ↔ SQL ↔ REST：</strong>INSERT / SELECT / UPDATE / DELETE 常對應 POST / GET / PUT / DELETE。</li>
+      <li>用參數化查詢防 SQL injection；ORM 能簡化開發，但仍要理解底層 SQL。</li>
+    </ul>
+  </div>
+
+  <!-- ===== 證書（長按拿不到）===== -->
+  <div class="lesson" id="sec-cert-block">
+    <h2>十四、領取你的開發者證書 🎓</h2>
+    <p>讀到這裡，你值得一張證書。請<strong>長按下方按鈕 5 秒</strong>領取（手放開就會歸零，祝你好運）：</p>
+    <div style="text-align:center;">
+      <button id="cert-btn">🎓 長按 5 秒領取證書</button>
+      <div id="cert-bar"><div id="cert-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ===== 注意事項 ===== -->
+  <div class="lesson" id="sec-warn">
+    <h2>四、注意事項（常見地雷）</h2>
+    <ul>
+      <li>不要為了用新框架而用——先問「這是真問題，還是想像出來的問題？」</li>
+      <li>不要犧牲可讀性去換小聰明或過早最佳化（premature optimization）。</li>
+      <li>不要忽略無障礙、SEO 與行動裝置體驗。</li>
+      <li>不要把 API 金鑰、密碼或商業邏輯放在前端，前端的一切使用者都看得到。</li>
+      <li>不要寫無止盡的巢狀 callback 或 if——<strong>縮排超過三層，設計大概就該重想了</strong>。</li>
+      <li>不要忽略 HTTP 狀態碼與錯誤處理，別只寫成功的快樂路徑。</li>
+      <li>不要忘記瀏覽器相容性與優雅降級（graceful degradation）。</li>
+      <li><strong>最重要：</strong>不要破壞使用者既有的操作習慣與期待（例如「下一頁」就該往下，而不是像本頁往上捲）。</li>
+    </ul>
+  </div>
+
+  <!-- ===== Cheat Sheet ===== -->
+  <div class="lesson" id="sec-cheat">
+    <h2>五、Cheat Sheet（請忍受橫向捲動 →→→）</h2>
+    <p>好版面不該逼人左右捲動，但這是反面教材，所以——請往右捲。內容是真的有用：</p>
+    <div class="cheat-scroll">
+      <div class="cheat-card"><h3>HTML 語意標籤</h3><code>&lt;header&gt; &lt;nav&gt; &lt;main&gt;<br>&lt;section&gt; &lt;article&gt; &lt;aside&gt;<br>&lt;figure&gt; &lt;figcaption&gt; &lt;footer&gt;</code><br><br>用語意標籤取代滿天的 div，對 SEO 與無障礙更好。</div>
+      <div class="cheat-card"><h3>CSS Flexbox（一維）</h3><code>display: flex;<br>justify-content: space-between;<br>align-items: center;<br>gap: 16px;<br>flex: 1;</code></div>
+      <div class="cheat-card"><h3>CSS Grid（二維）</h3><code>display: grid;<br>grid-template-columns: repeat(3, 1fr);<br>gap: 20px;</code></div>
+      <div class="cheat-card"><h3>JavaScript 常用</h3><code>const / let（別用 var）<br>(x) =&gt; x * 2<br>const { a, b } = obj<br>arr.map / filter / reduce<br>async / await<br>obj?.prop ?? '預設'</code></div>
+      <div class="cheat-card"><h3>fetch / API 串接</h3><code>const res = await fetch(url, {<br>&nbsp;&nbsp;method: 'POST',<br>&nbsp;&nbsp;headers: {'Content-Type':'application/json'},<br>&nbsp;&nbsp;body: JSON.stringify(data)<br>});<br>const json = await res.json();</code></div>
+      <div class="cheat-card"><h3>通訊協定速查</h3><code>TCP：可靠・三次握手<br>UDP：快・不保證<br>HTTP 動詞：GET/POST/PUT/PATCH/DELETE<br>HTTPS = HTTP + TLS<br>WebSocket：全雙工即時<br>REST：資源+動詞+無狀態+JSON<br>CORS：Access-Control-Allow-Origin</code></div>
+      <div class="cheat-card"><h3>HTTP 狀態碼</h3><code>200 OK　　304 Not Modified<br>301 永久轉址　400 Bad Request<br>401 未授權　403 禁止<br>404 找不到　500 伺服器錯誤</code></div>
+      <div class="cheat-card"><h3>Git 常用</h3><code>git status<br>git add . &amp;&amp; git commit -m "msg"<br>git checkout -b feature/x<br>git pull / git push<br>git merge / git rebase</code></div>
+      <div class="cheat-card"><h3>DevTools 快捷</h3><code>F12 / Ctrl+Shift+I<br>Elements：DOM/CSS<br>Console：除錯<br>Network：請求/載入<br>Lighthouse：效能/無障礙稽核</code></div>
+      <div class="cheat-card"><h3>Event Loop / 非同步</h3><code>單執行緒 + Call Stack<br>microtask（Promise.then）先<br>macrotask（setTimeout）後<br>async/await = Promise 語法糖<br>用 try/catch 接錯誤</code></div>
+      <div class="cheat-card"><h3>前端安全</h3><code>XSS：輸出編碼 + CSP<br>CSRF：token + SameSite<br>SQLi：參數化查詢<br>祕密金鑰：放後端<br>相依套件：npm audit</code></div>
+      <div class="cheat-card"><h3>Core Web Vitals</h3><code>LCP：載入體感<br>INP：互動反應（取代 FID）<br>CLS：版面位移<br>優化：WebP/AVIF・lazy<br>code split・CDN・壓縮</code></div>
+      <div class="cheat-card"><h3>渲染流程</h3><code>HTML → DOM<br>CSS → CSSOM<br>→ Render Tree<br>→ Layout(reflow)<br>→ Paint → Composite<br>動畫用 transform/opacity</code></div>
+      <div class="cheat-card"><h3>SQL CRUD</h3><code>INSERT → 新增（POST）<br>SELECT → 查詢（GET）<br>UPDATE → 更新（PUT）<br>DELETE → 刪除（DELETE）<br>參數化查詢防 SQLi</code></div>
+    </div>
+  </div>
+
+  <!-- ===== 小測驗 ===== -->
+  <div class="lesson" id="sec-quiz">
+    <h2>六、小測驗（答案會亂跳，但題目與詳解是認真的）</h2>
+    <div id="quiz-container"></div>
+    <button id="quiz-submit">送出答案（如果你抓得到我）</button>
+    <div id="quiz-result"></div>
+  </div>
+
+  <!-- ===== 程式碼練習區 ===== -->
+  <div class="lesson" id="sec-playground">
+    <h2>七、程式碼練習區（這個是真的能跑的）</h2>
+    <p>在左邊輸入 HTML / CSS / JavaScript，按「執行」會在右邊即時預覽。「AI 一鍵優化」純粹是來亂的，按了你會後悔。</p>
+    <div class="pg-controls">
+      <button class="pg-btn pg-run" id="pg-run">▶ 執行</button>
+      <button class="pg-btn pg-ai" id="pg-ai">✨ AI 一鍵優化</button>
+    </div>
+    <div class="playground">
+      <textarea id="pg-code">&lt;h2&gt;Hello, 網頁開發者！&lt;/h2&gt;
+&lt;p&gt;這是即時預覽，改我、按執行試試。&lt;/p&gt;
+&lt;button onclick="alert('你按到按鈕了！')"&gt;點我&lt;/button&gt;
+
+&lt;script&gt;
+  // JS 也會執行
+  console.log("這行會印在預覽的 console");
+  document.body.style.fontFamily = "sans-serif";
+&lt;/script&gt;</textarea>
+      <iframe id="pg-preview" sandbox="allow-scripts allow-modals" title="預覽"></iframe>
+    </div>
+  </div>
+
+  <!-- 誤導導覽 + 千萬別點 -->
+  <div class="nav-bar">
+    <button class="troll-btn" id="btn-next">下一段 ▼</button>
+    <button class="troll-btn" id="btn-top">回到頂部 ▲</button>
+    <button class="troll-btn" id="btn-load">📥 載入更多內容</button>
+    <div id="dont-zone"><button class="dont-btn dont-btn-seed">🔴 千萬不要點這個按鈕</button></div>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 全世界最爛 UX 示範站 ‧ 教學內容皆真實正確 ‧ 體驗為刻意設計的災難<br>
+  讀完了？恭喜你已具備好開發者最重要的特質之一：耐心與抗噪能力。
+</footer>
+
+<!-- ===== 超爛音量工具 ===== -->
+<div id="vol-tool">
+  <h4>🔊 背景音量控制（超難用版）</h4>
+  <div>目前音量：<span id="vol-label">??</span></div>
+  <input type="range" id="vol-slider" min="0" max="100" step="7" value="98" />
+  <div style="font-size:10px;color:#888;">← 拉越右邊越安靜（騙你的）</div>
+  <div class="vol-row">
+    <button class="vol-btn" id="vol-minus">－ 小聲</button>
+    <button class="vol-btn" id="vol-plus">＋ 大聲</button>
+  </div>
+  <button class="vol-mute" id="vol-mute">🔇 靜音 30 秒</button>
+  <span class="vol-quit" id="vol-quit">（我投降，永久關閉音樂）</span>
+</div>
+
+<!-- ===== 彈窗們 ===== -->
+
+<!-- 年齡驗證（兩顆都是是）-->
+<div class="overlay" id="age-overlay">
+  <div class="modal">
+    <h3>🔞 年齡驗證</h3>
+    <p>本網站包含<strong>大量正確的網頁開發知識</strong>，內容可能過於營養。<br>請確認您是否已年滿 18 歲？</p>
+    <div class="swap-row">
+      <button class="swap-btn age-yes">✅ 是（我已滿 18 歲）</button>
+      <button class="swap-btn age-yes">✅ 是（我未滿 18 歲但想看）</button>
+    </div>
+  </div>
+</div>
+
+<!-- 中獎 -->
+<div class="overlay" id="prize-overlay">
+  <div class="modal">
+    <span class="spin-gift">🎁</span>
+    <h3>🎉 恭喜！您是第 1,000,000 位訪客！</h3>
+    <p>您獲得了一支 iPhone 26 Pro Max（顏色：想像中的）！<br>立即點擊領取（需先完成 17 道問卷）。</p>
+    <button class="btn-huge" id="prize-claim">🎊 立即領取我的免費獎品！</button>
+    <button class="btn-tiny" id="prize-no">不要，我不喜歡免費的東西</button>
+  </div>
+</div>
+
+<!-- 電子報 -->
+<div class="overlay" id="newsletter-overlay">
+  <div class="modal">
+    <h3>🐱 等等！先別走！</h3>
+    <p>訂閱電子報，才能成為好的網頁開發者！<br>（每天最多寄 47 封，不可退訂）</p>
+    <input type="email" placeholder="輸入你的 Email……" style="width:90%;padding:8px;font-size:14px;" />
+    <button class="btn-huge" id="subscribe-btn">✅ 好！我要立刻變強！訂閱！</button>
+    <button class="btn-tiny" id="newsletter-no">不要，我想當一個糟糕的開發者</button>
+  </div>
+</div>
+
+<!-- 刪除進度（確定/取消互換）-->
+<div class="overlay" id="confirm-overlay">
+  <div class="modal">
+    <h3>⚠ 確定要刪除你的所有學習進度嗎？</h3>
+    <p>此操作無法復原（其實本來就沒存進度）。</p>
+    <div class="swap-row">
+      <button class="swap-btn" id="confirm-ok">確定刪除</button>
+      <button class="swap-btn" id="confirm-cancel">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- 假毒掃 -->
+<div id="virus-alert">
+  <div class="bar"><span>⚠ Windows 安全性警告</span><span class="x-close" id="virus-x">✕</span></div>
+  <div class="body">
+    偵測到 <strong>3 個嚴重錯誤</strong> 與 <strong>1 個未閉合的 &lt;div&gt;</strong>！您的程式碼可能存在風險，是否立即修復？
+    <br><button class="fix-btn" id="virus-fix">立即修復（？）</button>
+  </div>
+</div>
+
+<!-- 客服釣魚泡泡 -->
+<div id="chat-pop">
+  <div class="head"><span>💬 客服小幫手</span><span class="x-close" id="chat-x">✕</span></div>
+  <div class="msg" id="chat-msg">在嗎？需要代寫期末作業嗎？私訊我有優惠 😻</div>
+</div>
+
+<!-- Cookie -->
+<div id="cookie-bar">
+  <div class="txt">🍪 本站使用 9,999 個 Cookie 追蹤你滑鼠的每次移動、你的星座、以及你有沒有認真讀。繼續使用代表你同意這一切。</div>
+  <button class="cookie-accept" id="cookie-accept">全部接受 👍</button>
+  <button class="cookie-reject" id="cookie-reject">拒絕</button>
+</div>
+
+<!-- 假 CAPTCHA（蓋在最上層，先擋住內容）-->
+<div class="overlay" id="captcha-overlay">
+  <div class="modal">
+    <h3>🤖 請證明你不是機器人</h3>
+    <p>請點選所有<strong>包含「分號」</strong>的圖片：</p>
+    <div class="cap-grid">
+      <button class="cap-tile">🍕</button><button class="cap-tile">🐶</button><button class="cap-tile">🚗</button>
+      <button class="cap-tile">🌵</button><button class="cap-tile">🎈</button><button class="cap-tile">📦</button>
+      <button class="cap-tile">🍎</button><button class="cap-tile">🎸</button><button class="cap-tile">🧦</button>
+    </div>
+    <button class="btn-huge" id="cap-verify">驗證</button>
+    <span class="cap-skip" id="cap-skip">我是機器人，讓我直接進去</span>
+  </div>
+</div>
+
+<!-- 閒置嘮叨 -->
+<div class="overlay" id="idle-overlay">
+  <div class="modal">
+    <h3>👀 你還在看嗎？</h3>
+    <p>偵測到你已經 22 秒沒有任何動作。要不要趁現在訂閱、下載、或再領一次獎？</p>
+    <button class="btn-huge" id="idle-close">我還在！別煩我</button>
+  </div>
+</div>
+
+<!-- 關太多視窗的懲罰 -->
+<div class="overlay" id="toomany-overlay">
+  <div class="modal">
+    <h3>⚠ 你關閉了太多視窗</h3>
+    <p>系統認為你「不夠誠意」，已將你的耐心值扣除 100 點（並沒有）。請繼續忍耐。</p>
+    <button class="btn-huge" id="toomany-close">好啦對不起</button>
+  </div>
+</div>
+
+<!-- 追逐游標的廣告 -->
+<div id="chaser">📢</div>
+
+<!-- ===== YouTube IFrame API ===== -->
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+"use strict";
+
+/* ===== 工具 ===== */
+function $(id){ return document.getElementById(id); }
+function randInt(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+function moveRandom(el, r){ el.style.left = randInt(-r,r)+"px"; el.style.top = randInt(-r,r)+"px"; }
+
+/* =========================================================
+   背景音樂：YouTube 官方播放器，第一次點擊後播放並循環
+   ========================================================= */
+var YT_VIDEO_ID = "X2WH8mHJnhM";   // 使用者提供的影片
+var ytPlayer = null;
+var ytReady = false;
+var musicKilled = false;           // 永久關閉旗標
+var musicStarted = false;
+var currentVolume = 100;
+
+/* ---- Web Audio 後備：YouTube 被沙箱擋掉時也保證有聲 ---- */
+var audioCtx = null, masterGain = null, synthTimer = null, synthOn = false;
+function ensureAudio(){
+  if (!audioCtx){
+    try {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = currentVolume / 100 * 0.5;
+      masterGain.connect(audioCtx.destination);
+    } catch(_){}
+  }
+  if (audioCtx && audioCtx.state === "suspended"){ audioCtx.resume(); }
+}
+function playNote(freq, when, dur){
+  if (!audioCtx) return;
+  var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = "square"; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, when);
+  g.gain.exponentialRampToValueAtTime(0.3, when + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+  o.connect(g); g.connect(masterGain);
+  o.start(when); o.stop(when + dur + 0.03);
+}
+function startSynth(){
+  ensureAudio();
+  if (synthOn || !audioCtx) return;
+  synthOn = true;
+  var melody = [392,440,494,523,587,523,494,440,392,330,392,440]; // 刻意洗腦的循環
+  var i = 0, noteDur = 0.26;
+  (function loop(){
+    if (!synthOn || musicKilled) return;
+    playNote(melody[i % melody.length], audioCtx.currentTime + 0.02, noteDur);
+    i++;
+    synthTimer = setTimeout(loop, noteDur * 1000);
+  })();
+}
+function stopSynth(){ synthOn = false; if (synthTimer){ clearTimeout(synthTimer); synthTimer = null; } }
+
+// 全域回呼：YouTube API 載入完成時自動呼叫
+window.onYouTubeIframeAPIReady = function(){
+  try {
+    ytPlayer = new YT.Player("yt-player", {
+      height: "100%", width: "100%",
+      videoId: YT_VIDEO_ID,
+      playerVars: { autoplay: 1, controls: 0, loop: 1, playlist: YT_VIDEO_ID, mute: 1, playsinline: 1 },
+      events: {
+        onReady: function(e){
+          ytReady = true;
+          try { e.target.setVolume(currentVolume); e.target.playVideo(); } catch(_){}
+          if (musicStarted && !synthOn){ try { e.target.unMute(); } catch(_){} }
+        },
+        onStateChange: function(e){
+          if (e.data === YT.PlayerState.ENDED && !musicKilled){ try { ytPlayer.seekTo(0); ytPlayer.playVideo(); } catch(_){} }
+        }
+      }
+    });
+  } catch(_){}
+};
+
+// 監看：YouTube 4 秒內沒就緒（多半被預覽沙箱擋掉）→ 走內建後備
+setTimeout(function(){
+  if (!ytReady && !musicKilled){
+    toast("📡 YouTube 被環境擋住了，已備妥內建背景音樂。點一下任意處即可發聲。");
+    var b = $("music-enable"); if (b) b.textContent = "🔊 點此開啟背景音樂（內建版）";
+  }
+}, 4000);
+
+// 第一次互動 → 啟動音樂（YouTube 優先，否則內建合成器），保證有聲
+function startMusicGesture(){
+  if (musicKilled || musicStarted) return;
+  ensureAudio();
+  if (ytReady){
+    try { ytPlayer.unMute(); ytPlayer.setVolume(currentVolume); ytPlayer.playVideo(); } catch(_){ startSynth(); }
+  } else {
+    startSynth(); // YouTube 還沒好或被擋 → 直接給聲音
+  }
+  musicStarted = true;
+  var b = $("music-enable"); if (b){ b.textContent = "🔊 音樂播放中（受不了 → 右下角投降）"; }
+}
+document.addEventListener("click", startMusicGesture);
+
+// 永久關閉（停止 YouTube 與合成器）
+function killMusic(){
+  musicKilled = true;
+  stopSynth();
+  try { ytPlayer && ytPlayer.stopVideo && ytPlayer.stopVideo(); } catch(_){}
+  if (masterGain){ try { masterGain.gain.value = 0; } catch(_){} }
+}
+
+function applyVolume(v){
+  currentVolume = Math.max(0, Math.min(100, v));
+  if (ytPlayer && ytPlayer.setVolume && !musicKilled){ try { ytPlayer.setVolume(currentVolume); } catch(_){} }
+  if (masterGain && !musicKilled){ try { masterGain.gain.value = currentVolume / 100 * 0.5; } catch(_){} }
+  var lbl = $("vol-label"); if (lbl) lbl.textContent = currentVolume;
+}
+
+/* =========================================================
+   超爛音量工具
+   ========================================================= */
+function setupVolumeTool(){
+  var slider = $("vol-slider");
+  applyVolume(100 - slider.value); // 反向：拉右邊→數值大→音量小（與標示矛盾的相反，故意亂）
+
+  slider.addEventListener("input", function(){ applyVolume(100 - slider.value); });
+
+  // 按鈕功能對調 + 隨機幅度
+  $("vol-minus").addEventListener("click", function(){ applyVolume(currentVolume + randInt(3,15)); syncSlider(); });
+  $("vol-plus").addEventListener("click",  function(){ applyVolume(currentVolume - randInt(3,15)); syncSlider(); });
+
+  function syncSlider(){ slider.value = 100 - currentVolume; }
+
+  // 旋鈕自己往「大聲」漂移（每 5 秒）
+  var drift = setInterval(function(){
+    if (musicKilled) return;
+    applyVolume(currentVolume + randInt(2,8));
+    syncSlider();
+  }, 5000);
+
+  // 「靜音 30 秒」其實 3 秒就自己取消
+  $("vol-mute").addEventListener("click", function(){
+    if (musicKilled) return;
+    var keep = currentVolume; applyVolume(0); syncSlider();
+    setTimeout(function(){
+      if (musicKilled) return;
+      applyVolume(keep); syncSlider();
+      alert("⏰ 「30 秒」到了（其實才 3 秒）。音樂回來囉 🎶");
+    }, 3000);
+  });
+
+  // 真實的永久關閉（給人一條活路）
+  $("vol-quit").addEventListener("click", function(){
+    clearInterval(drift);
+    killMusic();
+    applyVolume(0);
+    $("vol-tool").innerHTML = "<h4>🔇 你贏了</h4><div style='font-size:12px'>音樂已永久關閉。恭喜你逃出生天。</div>";
+  });
+}
+
+/* =========================================================
+   禁止右鍵與複製
+   ========================================================= */
+function blockUserActions(){
+  document.addEventListener("contextmenu", function(e){ e.preventDefault(); alert("🚫 禁止右鍵！想學就自己一個字一個字打！"); });
+  document.addEventListener("copy", function(e){ e.preventDefault(); alert("🚫 禁止複製！知識要用手抄才會進腦袋！"); });
+}
+
+/* 頂部假進度條（隨機歸零）*/
+function startFakeProgress(){
+  var bar = $("fake-progress"); var pct = 0;
+  setInterval(function(){ pct += randInt(1,9); if (pct >= 100 || Math.random() < 0.15) pct = 0; bar.style.width = pct + "%"; }, 600);
+}
+
+/* 假倒數（歸零後重置）*/
+function startDoomTimer(){
+  var t = 299, span = $("countdown");
+  setInterval(function(){ t--; if (t < 0) t = 299;
+    span.textContent = String(Math.floor(t/60)).padStart(2,"0") + ":" + String(t%60).padStart(2,"0"); }, 1000);
+}
+
+/* 分頁標題輪播 */
+function flickerTabTitle(){
+  var arr = ["🎉 點我！如何成為好的網頁開發者 🔥","👀 你怎麼走了？快回來！","😭 我們很想你……","⚠ 你有 1 則未讀的『分號』"];
+  var i = 0; setInterval(function(){ document.title = arr[i++ % arr.length]; }, 1600);
+}
+
+/* 彈跳 DVD */
+function bounceDVD(){
+  var d = $("dvd"); var x=120,y=240,dx=2.1,dy=1.7;
+  setInterval(function(){
+    var mx = window.innerWidth - d.offsetWidth, my = window.innerHeight - d.offsetHeight;
+    x+=dx; y+=dy; if (x<=0||x>=mx) dx=-dx; if (y<=0||y>=my) dy=-dy;
+    d.style.left = x+"px"; d.style.top = y+"px";
+  }, 25);
+}
+
+/* emoji 雨（節點會自動移除）*/
+function spawnFloatingEmojis(){
+  var e = ["💸","🤡","🔥","💩","🎰","📢","❓","🪙"];
+  setInterval(function(){
+    var el = document.createElement("div"); el.className = "float-emoji";
+    el.textContent = e[randInt(0,e.length-1)];
+    el.style.left = randInt(0, window.innerWidth-30)+"px";
+    el.style.animationDuration = randInt(7,12)+"s";
+    document.body.appendChild(el); setTimeout(function(){ el.remove(); }, 12000);
+  }, 1300);
+}
+
+/* 游標拖尾（節流）*/
+function cursorTrail(){
+  document.addEventListener("mousemove", function(ev){
+    if (Math.random() > 0.35) return;
+    var t = document.createElement("div"); t.className = "cursor-trail"; t.textContent = "✨";
+    t.style.left = ev.clientX+"px"; t.style.top = ev.clientY+"px"; t.style.opacity = "1";
+    document.body.appendChild(t);
+    requestAnimationFrame(function(){ t.style.opacity = "0"; });
+    setTimeout(function(){ t.remove(); }, 800);
+  });
+}
+
+/* 逃跑「開始學習」按鈕 */
+function runawayStartButton(){
+  var b = $("start-btn");
+  b.addEventListener("mouseenter", function(){ moveRandom(b, 220); });
+  b.addEventListener("click", function(){ alert("🎊 你竟然點到了！可惜這顆按鈕沒有任何功能，請手動往下捲。"); });
+  $("give-up").addEventListener("click", function(){ $("sec-pre").scrollIntoView(); });
+}
+
+/* 壞掉搜尋（3 秒清空）*/
+function brokenSearch(){
+  var inp = $("search"), timer = null;
+  inp.addEventListener("input", function(){
+    clearTimeout(timer);
+    timer = setTimeout(function(){ inp.value = ""; inp.placeholder = "搜尋功能維修中，請改用心電感應 🔮"; }, 3000);
+  });
+}
+
+/* 誤導導覽 + 千萬別點 hydra */
+function trollNavButtons(){
+  $("btn-next").addEventListener("click", function(){ window.scrollTo({ top: 0 }); });           // 「下一段」往上
+  $("btn-top").addEventListener("click", function(){ window.scrollTo({ top: document.body.scrollHeight }); }); // 「回頂部」往下
+  $("btn-load").addEventListener("click", function(){ this.textContent = "⏳ 載入中……"; var s=this; setTimeout(function(){ s.textContent="⏳ 載入中…… (0%)"; }, 1500); });
+
+  // 「千萬別點」越點越多（上限 12，避免失控）
+  var zone = $("dont-zone"), count = 1, first = true;
+  zone.addEventListener("click", function(ev){
+    if (!ev.target.classList.contains("dont-btn")) return;
+    if (first){ alert("我就知道你會點。"); first = false; }
+    if (count >= 12) return;
+    var n = document.createElement("button");
+    n.className = "dont-btn"; n.textContent = "🔴 真的不要再點了（第 "+(count+1)+" 顆）";
+    zone.appendChild(n); count++;
+  });
+}
+
+/* 假下載 / 釣魚廣告 */
+function fakeAds(){
+  $("dl-btn").addEventListener("click", function(){ alert("⬇ 下載中…… 0%。請先安裝我們的『專用下載器』（絕對不是病毒）。"); });
+  $("ad1").addEventListener("click", function(){ alert("🎰 註冊送 $588！（送的是虛無）"); });
+  $("ad2").addEventListener("click", function(){ alert("⚠ 您的瀏覽器已是最新版，但我們還是想騙你下載。"); });
+}
+
+/* 彈窗：年齡驗證（兩顆都關）*/
+function setupAgeGate(){
+  var ov = $("age-overlay");
+  ov.querySelectorAll(".age-yes").forEach(function(btn){
+    btn.addEventListener("click", function(){ ov.classList.remove("show"); $("prize-overlay").classList.add("show"); });
+  });
+  ov.classList.add("show");
+}
+
+/* 彈窗：中獎 */
+function setupPrize(){
+  var ov = $("prize-overlay"), no = $("prize-no");
+  no.addEventListener("mouseenter", function(){ moveRandom(no, 120); });
+  no.addEventListener("click", function(){ alert("😤 不要免費的？隨便你。"); ov.classList.remove("show"); });
+  $("prize-claim").addEventListener("click", function(){ alert("🎁 領取失敗：問卷第 1 題就答錯了。"); ov.classList.remove("show"); });
+}
+
+/* 彈窗：電子報（開站彈、拒絕鈕逃、定時再彈）*/
+function setupNewsletter(){
+  var ov = $("newsletter-overlay"), no = $("newsletter-no");
+  function open(){ ov.classList.add("show"); }
+  no.addEventListener("mouseenter", function(){ moveRandom(no, 120); });
+  no.addEventListener("click", function(){ alert("😤 真的不訂嗎？你的損失。"); ov.classList.remove("show"); });
+  $("subscribe-btn").addEventListener("click", function(){ alert("✅ 訂閱成功！（其實沒有，只是示範。）"); ov.classList.remove("show"); });
+  setTimeout(open, 4000);
+  setInterval(open, 45000);
+}
+
+/* 刪除進度：確定/取消互換位置 */
+function setupConfirmSwap(){
+  var ok = $("confirm-ok"), cancel = $("confirm-cancel"), ov = $("confirm-overlay");
+  function swap(){ var a = randInt(-60,60), b = randInt(-20,20); ok.style.transform = "translate("+a+"px,"+b+"px)"; cancel.style.transform = "translate("+(-a)+"px,"+(-b)+"px)"; }
+  ok.addEventListener("mouseenter", swap); cancel.addEventListener("mouseenter", swap);
+  ok.addEventListener("click", function(){ alert("🗑 已刪除你的學習進度！（騙你的，本來就沒存。）"); ov.classList.remove("show"); });
+  cancel.addEventListener("click", function(){ ov.classList.remove("show"); });
+  // 在導覽列加一顆觸發鈕
+  var trigger = document.createElement("button");
+  trigger.className = "troll-btn"; trigger.textContent = "🗑 一鍵刪除我的學習進度";
+  trigger.addEventListener("click", function(){ ov.classList.add("show"); });
+  $("dont-zone").parentNode.insertBefore(trigger, $("dont-zone"));
+}
+
+/* 假毒掃 */
+function setupVirus(){
+  var box = $("virus-alert");
+  setTimeout(function(){ box.classList.add("show"); }, 8000);
+  $("virus-x").addEventListener("click", function(){ box.classList.remove("show"); });
+  $("virus-fix").addEventListener("click", function(){ alert("🛠 修復完成！（修了個寂寞，什麼都沒發生。）"); box.classList.remove("show"); });
+}
+
+/* 客服釣魚泡泡（定時冒出、可關）*/
+function setupChatPop(){
+  var box = $("chat-pop"), msg = $("chat-msg");
+  var lines = ["在嗎？需要代寫期末作業嗎？私訊我有優惠 😻","限時！加我好友送你 100 個分號 🔣","偵測到你還沒訂閱，要幫你自動訂閱嗎？","你剛剛是不是想關掉音樂？不可以喔 🙅"];
+  $("chat-x").addEventListener("click", function(){ box.classList.remove("show"); });
+  function show(){ msg.textContent = lines[randInt(0,lines.length-1)]; box.classList.add("show"); }
+  setTimeout(show, 12000);
+  setInterval(show, 28000);
+}
+
+/* Cookie（接受鈕大、拒絕鈕小且逃、問三次才放人）*/
+function setupCookie(){
+  var bar = $("cookie-bar"), rej = $("cookie-reject"), clicks = 0;
+  setTimeout(function(){ bar.classList.add("show"); }, 3000);
+  $("cookie-accept").addEventListener("click", function(){ bar.classList.remove("show"); });
+  rej.addEventListener("mouseenter", function(){ moveRandom(rej, 80); });
+  rej.addEventListener("click", function(){
+    clicks++;
+    if (clicks < 3){ alert("🤔 你確定要拒絕嗎？拒絕後體驗會變差喔（雖然現在也沒多好）。"); }
+    else { alert("好啦好啦，放你走。"); bar.classList.remove("show"); }
+  });
+}
+
+/* =========================================================
+   小測驗（題目/答案/詳解皆正確；UI 故意亂）
+   ========================================================= */
+var QUIZ = [
+  { q: "HTTP 狀態碼 404 代表什麼？",
+    opts: ["請求成功","找不到資源（Not Found）","伺服器內部錯誤","需要登入授權"],
+    correct: 1, why: "4xx 是用戶端錯誤；404 表示伺服器找不到請求的資源。500 才是伺服器錯誤、401 是未授權。" },
+  { q: "TCP 與 UDP 最主要的差別是？",
+    opts: ["TCP 比較新、UDP 比較舊","TCP 可靠且需三次握手；UDP 快速但不保證送達","兩者完全相同","UDP 只能用在區域網路"],
+    correct: 1, why: "TCP 連線導向、保證順序與送達（會重傳）；UDP 無連線、低延遲、不保證送達，適合串流與遊戲。" },
+  { q: "HTTPS 相較 HTTP 多了什麼？",
+    opts: ["更快的下載速度","TLS/SSL 加密與身分驗證","可以播放影片","不需要伺服器"],
+    correct: 1, why: "HTTPS = HTTP over TLS/SSL，提供加密、完整性與憑證身分驗證，防竊聽與竄改。" },
+  { q: "RESTful API 中，用來「整體更新一個資源」的 HTTP 動詞通常是？",
+    opts: ["GET","POST","PUT","DELETE"],
+    correct: 2, why: "PUT 用於整體更新（取代整份資源）；PATCH 才是部分更新；POST 多用於新增。" },
+  { q: "DNS 的主要功能是？",
+    opts: ["加密網路流量","把網域名稱解析成 IP 位址","壓縮圖片","管理 Cookie"],
+    correct: 1, why: "DNS 像網路的電話簿，把人類可讀的網域名稱解析成電腦使用的 IP 位址。" },
+  { q: "相較於傳統 HTTP 輪詢，WebSocket 的優勢是？",
+    opts: ["完全不需要網路","全雙工、伺服器可主動推送、低延遲","只能傳純文字","自動防止 XSS"],
+    correct: 1, why: "WebSocket 在單一連線上提供全雙工通訊，伺服器可主動推播，適合即時聊天與通知。" },
+  { q: "同時排入時，Promise.then 與 setTimeout(fn, 0) 何者先執行？",
+    opts: ["setTimeout 先","Promise.then 先（microtask 優先）","兩者同時","看 CPU 心情"],
+    correct: 1, why: "Event Loop 會先清空 microtask 佇列（Promise.then）再取一個 macrotask（setTimeout），所以 Promise.then 先執行。" },
+  { q: "做動畫時，哪組屬性通常不觸發 reflow、效能較佳？",
+    opts: ["width / height","top / left","transform / opacity","margin / padding"],
+    correct: 2, why: "transform 與 opacity 可走合成（composite）、不必重新排版，最順；改幾何屬性會觸發較貴的 reflow。" },
+  { q: "下列何者是防止 XSS 的有效做法？",
+    opts: ["把資料庫密碼寫在前端","對輸出做編碼並設定 CSP","關閉 HTTPS","信任所有使用者輸入"],
+    correct: 1, why: "對未信任內容做輸出編碼、避免 innerHTML 注入、並設定 CSP，可有效降低 XSS 風險。" },
+  { q: "Core Web Vitals 中衡量「版面位移／視覺穩定度」的指標是？",
+    opts: ["LCP","INP","CLS","TTL"],
+    correct: 2, why: "CLS（Cumulative Layout Shift）衡量畫面非預期的位移程度，越低越穩定。" },
+  { q: "防止 SQL Injection 的標準做法是？",
+    opts: ["字串拼接 SQL","參數化查詢（prepared statements）","關閉資料庫","用更長的密碼"],
+    correct: 1, why: "參數化查詢會把使用者輸入當成資料而非 SQL 語法，能根本性地防止 injection。" }
+];
+
+function buildQuiz(){
+  var box = $("quiz-container");
+  QUIZ.forEach(function(item, qi){
+    var card = document.createElement("div"); card.className = "quiz-q";
+    var qt = document.createElement("div"); qt.className = "qtext"; qt.textContent = (qi+1) + ". " + item.q;
+    card.appendChild(qt);
+
+    // 打亂選項順序（但記住正解）
+    var order = item.opts.map(function(_,i){ return i; });
+    for (var k = order.length-1; k>0; k--){ var j = randInt(0,k); var tmp = order[k]; order[k]=order[j]; order[j]=tmp; }
+
+    order.forEach(function(optIdx){
+      var btn = document.createElement("button");
+      btn.className = "quiz-opt"; btn.textContent = item.opts[optIdx];
+      btn.dataset.q = qi; btn.dataset.idx = optIdx;
+      btn.addEventListener("click", function(){
+        card.querySelectorAll(".quiz-opt").forEach(function(b){ b.classList.remove("sel"); });
+        btn.classList.add("sel");
+        card.dataset.picked = optIdx;
+      });
+      card.appendChild(btn);
+    });
+
+    var ex = document.createElement("div"); ex.className = "quiz-explain"; ex.textContent = "💡 " + item.why;
+    card.appendChild(ex);
+    box.appendChild(card);
+  });
+}
+
+function gradeQuiz(){
+  var cards = $("quiz-container").querySelectorAll(".quiz-q");
+  var score = 0;
+  cards.forEach(function(card, qi){
+    var picked = card.dataset.picked !== undefined ? parseInt(card.dataset.picked,10) : -1;
+    var correct = QUIZ[qi].correct;
+    if (picked === correct) score++;
+    card.querySelectorAll(".quiz-opt").forEach(function(b){
+      var idx = parseInt(b.dataset.idx,10);
+      if (idx === correct) b.classList.add("correct");
+      else if (idx === picked) b.classList.add("wrong");
+    });
+    card.querySelector(".quiz-explain").classList.add("show");
+  });
+  var verdict = score >= 8 ? "👏 強！你大概不用轉職。"
+              : score >= 5 ? "🙂 還行，多複習通訊協定與非同步那幾段。"
+              : "💀 系統建議：先把上面看完再回來。";
+  $("quiz-result").textContent = "得分 " + score + " / " + QUIZ.length + " — " + verdict;
+  $("quiz-result").scrollIntoView({ block: "center" });
+}
+
+function setupQuiz(){
+  buildQuiz();
+  var sub = $("quiz-submit");
+  // 送出鈕也會逃，但點到就確實評分
+  sub.addEventListener("mouseenter", function(){ if (Math.random() < 0.6) moveRandom(sub, 90); });
+  sub.addEventListener("click", function(){ sub.style.left = "0"; sub.style.top = "0"; gradeQuiz(); });
+}
+
+/* =========================================================
+   程式碼練習區（真的能跑）
+   ========================================================= */
+function decodeEntities(s){ var t = document.createElement("textarea"); t.innerHTML = s; return t.value; }
+
+function setupPlayground(){
+  var codeEl = $("pg-code"), frame = $("pg-preview");
+  function run(src){ frame.srcdoc = src; }
+  // textarea 內初始內容是 HTML 實體，需先還原
+  function currentCode(){ return decodeEntities(codeEl.value); }
+
+  $("pg-run").addEventListener("click", function(){
+    var btn = this; btn.textContent = "⏳ 編譯中…"; // 假裝在編譯
+    setTimeout(function(){ run(currentCode()); btn.textContent = "▶ 執行"; }, 600);
+  });
+
+  // 來亂的「AI 優化」：把預覽整個變醜，但不動使用者原始碼，重按執行即可還原
+  $("pg-ai").addEventListener("click", function(){
+    var junk = "<style>*{font-family:'Comic Sans MS',cursive!important;transform:rotate(1.5deg);color:hotpink!important;}body{background:repeating-linear-gradient(45deg,#ff0,#0ff 20px)!important;}</style>";
+    run(junk + "<marquee>✨ 已被 AI 優化 ✨</marquee>" + currentCode());
+    alert("✨ AI 已『優化』你的程式碼！（按『執行』可還原。）");
+  });
+
+  // 首次自動執行一次
+  run(currentCode());
+}
+
+/* =========================================================
+   新增的反人類互動
+   ========================================================= */
+
+/* 成就 Toast */
+function toast(msg){
+  var wrap = $("toast-wrap"); if (!wrap) return;
+  var t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
+  wrap.appendChild(t);
+  setTimeout(function(){ t.style.transition = "opacity .5s"; t.style.opacity = "0"; setTimeout(function(){ t.remove(); }, 500); }, 4200);
+  while (wrap.children.length > 4){ wrap.removeChild(wrap.firstChild); }
+}
+function startAchievementSpam(){
+  var ach = ["🏆 成就解鎖：浪費了 30 秒","🏆 成就解鎖：被彈窗騷擾 ×5","🏆 成就解鎖：找到一個能讀的段落","🏆 成就解鎖：忍受背景音樂","🏆 成就解鎖：你還沒關掉這個分頁","🏆 成就解鎖：滑鼠移動 1 公里","🏆 成就解鎖：懷疑開發者到底嗑了什麼"];
+  setTimeout(function(){ toast("🏆 成就解鎖：你打開了這個網站（為什麼？）"); }, 6000);
+  setInterval(function(){ toast(ach[randInt(0, ach.length-1)]); }, 17000);
+}
+
+/* 同步中假進度（永遠同步不完）*/
+function startSyncSpinner(){
+  var pct = $("sync-pct"); if (!pct) return; var v = 0;
+  setInterval(function(){ v += randInt(1,7); if (v >= 99){ v = randInt(0, 20); } pct.textContent = v; }, 700);
+}
+
+/* 假 CAPTCHA（先擋住內容，失敗兩次才放行，可略過）*/
+function setupCaptcha(){
+  var ov = $("captcha-overlay"); if (!ov) return;
+  var fails = 0;
+  ov.querySelectorAll(".cap-tile").forEach(function(tile){ tile.addEventListener("click", function(){ tile.classList.toggle("on"); }); });
+  $("cap-verify").addEventListener("click", function(){
+    fails++;
+    if (fails < 2){
+      alert("❌ 驗證失敗：你漏掉了一個分號（其實圖片裡根本沒有分號）。請重試。");
+      ov.querySelectorAll(".cap-tile").forEach(function(t){ t.classList.remove("on"); });
+    } else { alert("✅ 勉強相信你是人類了。"); ov.classList.remove("show"); }
+  });
+  $("cap-skip").addEventListener("click", function(){ ov.classList.remove("show"); });
+  ov.classList.add("show");
+}
+
+/* 醉漢模式（緩慢、輕微、可關）*/
+function setupDrunkMode(){
+  document.body.classList.add("drunk"); // 預設開（夠壞）
+  $("drunk-off").addEventListener("click", function(){
+    document.body.classList.toggle("drunk");
+    this.textContent = document.body.classList.contains("drunk") ? "🛑 我頭暈，關掉暈眩" : "🍺 我想念暈眩，開回來";
+  });
+}
+
+/* 黑暗模式（其實更刺眼）*/
+function setupDarkWorse(){
+  $("dark-toggle").addEventListener("click", function(){
+    document.body.classList.toggle("darker");
+    var on = document.body.classList.contains("darker");
+    this.textContent = on ? "🌞 太刺眼了，關掉" : "🌙 黑暗模式";
+    if (on) toast("🌙 「黑暗模式」已開啟（怎麼變更亮了？）");
+  });
+}
+
+/* 追逐游標的廣告（慢慢追、追到才彈）*/
+function setupChaser(){
+  var c = $("chaser"); if (!c) return;
+  var faces = ["📢","💸","🎯","👁️","🪧"];
+  var x = window.innerWidth/2, y = window.innerHeight/2, tx = x, ty = y, last = 0;
+  document.addEventListener("mousemove", function(e){ tx = e.clientX + 30; ty = e.clientY + 30; });
+  setInterval(function(){
+    x += (tx - x) * 0.04; y += (ty - y) * 0.04;
+    c.style.left = x + "px"; c.style.top = y + "px";
+    var now = Date.now();
+    if (Math.abs(x - tx) < 25 && Math.abs(y - ty) < 25 && now - last > 12000){
+      last = now; c.textContent = faces[randInt(0, faces.length-1)];
+      toast("📢 抓到你了！點此查看更多優惠（騙你的）");
+    }
+  }, 30);
+}
+
+/* 閒置嘮叨 */
+function setupIdleNag(){
+  var ov = $("idle-overlay"); if (!ov) return;
+  var timer = null;
+  function reset(){ clearTimeout(timer); timer = setTimeout(function(){ ov.classList.add("show"); }, 22000); }
+  $("idle-close").addEventListener("click", function(){ ov.classList.remove("show"); reset(); });
+  ["mousemove","keydown","click","scroll"].forEach(function(ev){ document.addEventListener(ev, reset, { passive: true }); });
+  reset();
+}
+
+/* 付費牆解鎖 */
+function setupPaywall(){
+  document.querySelectorAll(".paywall").forEach(function(pw){
+    var btn = pw.querySelector(".pw-cover button"); if (!btn) return;
+    btn.addEventListener("click", function(){
+      var cover = pw.querySelector(".pw-cover"), content = pw.querySelector(".pw-content");
+      if (cover) cover.style.display = "none";
+      if (content) content.style.filter = "none";
+      pw.classList.remove("paywall");
+      toast("🔓 已免費解鎖（這段本來就免費）");
+    });
+  });
+}
+
+/* 長按 5 秒領證書（永遠拿不到）*/
+function setupCert(){
+  var btn = $("cert-btn"), fill = $("cert-fill"); if (!btn || !fill) return;
+  var raf = null, start = 0, holding = false;
+  function frame(ts){
+    if (!holding) return;
+    if (!start) start = ts;
+    var p = Math.min(100, (ts - start) / 50); // 5 秒 = 100%
+    fill.style.width = p + "%";
+    if (p >= 100){ holding = false; fill.style.width = "0%"; alert("📜 證書產生失敗：伺服器表示你不配。"); return; }
+    raf = requestAnimationFrame(frame);
+  }
+  function down(){ holding = true; start = 0; raf = requestAnimationFrame(frame); }
+  function up(){ if (!holding) return; holding = false; if (raf) cancelAnimationFrame(raf);
+    if (parseFloat(fill.style.width) < 100){ fill.style.width = "0%"; toast("🫳 你放開了，進度歸零，請重來。"); } }
+  btn.addEventListener("mousedown", down);
+  btn.addEventListener("touchstart", function(e){ e.preventDefault(); down(); }, { passive: false });
+  document.addEventListener("mouseup", up);
+  document.addEventListener("touchend", up);
+}
+
+/* 游標 emoji 隨機亂換 */
+function setupCursorRandomizer(){
+  var em = ["👉","🤡","👀","🐱","💩","🎯","✋","🍌"];
+  setInterval(function(){
+    var e = em[randInt(0, em.length-1)];
+    var svg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ctext y='40' font-size='40'%3E" + encodeURIComponent(e) + "%3C/text%3E%3C/svg%3E";
+    document.body.style.cursor = "url(\"" + svg + "\") 24 24, auto";
+  }, 8000);
+}
+
+/* 關太多視窗的懲罰（委派偵測關閉動作）*/
+var closedPopups = 0, punished = false;
+function setupTooMany(){
+  var ov = $("toomany-overlay"); if (!ov) return;
+  $("toomany-close").addEventListener("click", function(){ ov.classList.remove("show"); });
+  document.addEventListener("click", function(e){
+    var t = e.target; if (!t || !t.id && !t.className) return;
+    var id = t.id || "";
+    if (t.classList && t.classList.contains("x-close")){ closedPopups++; }
+    else if (/(reject|close|^prize-no$|^newsletter-no$|virus-x|chat-x)/i.test(id)){ closedPopups++; }
+    if (!punished && closedPopups >= 6){ punished = true; ov.classList.add("show"); }
+  });
+}
+
+
+function init(){
+  blockUserActions();
+  setupVolumeTool();
+  startFakeProgress();
+  startDoomTimer();
+  flickerTabTitle();
+  bounceDVD();
+  spawnFloatingEmojis();
+  cursorTrail();
+  runawayStartButton();
+  brokenSearch();
+  trollNavButtons();
+  fakeAds();
+  setupConfirmSwap();
+  setupNewsletter();
+  setupVirus();
+  setupChatPop();
+  setupCookie();
+  setupQuiz();
+  setupPlayground();
+  setupCaptcha();   // 假驗證蓋最上層，先擋住內容
+  setupTooMany();
+  setupPaywall();
+  setupCert();
+  setupDrunkMode();
+  setupDarkWorse();
+  setupChaser();
+  setupIdleNag();
+  setupCursorRandomizer();
+  startSyncSpinner();
+  startAchievementSpam();
+  setupAgeGate();   // 連動：關閉後接著彈中獎
+  setupPrize();
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
